@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgoraTCG — Proyecto Final · Madalina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B1322;--bg2:#111B2E;--bg3:#162035;--sidebar:#0D1826;--gold:#C9962A;--gold2:#F0B840;--goldd:#7A5A18;--text:#E8E4DC;--muted:#8A9AB8;--border:#1E2D47;--border2:#2A3D5A;--red:#C0392B;--green:#1A8A4A;--blue:#2A6AAA;--white:#FFFFFF;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2.5rem;background:var(--sidebar);border-bottom:2px solid var(--goldd);}
+  .nav-brand{display:flex;align-items:center;gap:.75rem;}
+  .nav-coin{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold),#7A5A10);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:900;font-size:.85rem;color:var(--bg);box-shadow:0 0 12px rgba(201,150,42,.4);}
+  .nav-title{font-family:'Cinzel',serif;font-weight:700;font-size:1.1rem;color:var(--gold);letter-spacing:.05em;}
+  .nav-sub{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+  .nav-links{display:flex;gap:0;}
+  .nav-links a{font-size:.7rem;color:var(--muted);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .8rem;border-radius:4px;transition:all .2s;}
+  .nav-links a:hover{color:var(--gold);background:rgba(201,150,42,.08);}
+
+  /* SECTIONS */
+  section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:7rem 3rem 4rem;position:relative;}
+  .container{width:100%;max-width:1080px;}
+
+  /* TYPE */
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+  .eyebrow::before{content:'';display:inline-block;width:20px;height:1px;background:var(--gold);}
+  h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(3.5rem,9vw,7rem);line-height:.95;color:var(--text);}
+  h1 .gold{color:var(--gold);text-shadow:0 0 40px rgba(240,184,64,.4);}
+  h2{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.1;margin-bottom:.75rem;color:var(--text);}
+  h3{font-family:'Cinzel',serif;font-weight:600;font-size:1rem;margin-bottom:.4rem;color:var(--text);letter-spacing:.03em;}
+  p{color:var(--muted);max-width:68ch;line-height:1.7;font-size:.93rem;}
+  strong{color:var(--text);font-weight:600;}
+  .gold-line{width:50px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:1rem 0 1.75rem;border-radius:2px;}
+  .bg-grid{position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(201,150,42,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,150,42,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+
+  /* CARDS */
+  .card{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:1.5rem;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--goldd),transparent);opacity:.6;}
+  .card-gold::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:1;}
+  .card-red::before{background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:1;}
+  .card-green::before{background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:1;}
+  .card-blue::before{background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:1;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
+
+  /* ── HERO ── */
+  #hero{background:var(--bg);flex-direction:column;justify-content:center;}
+  .glow1{position:absolute;top:5%;right:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,42,.12) 0%,transparent 65%);pointer-events:none;}
+  .glow2{position:absolute;bottom:0;left:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,170,.12) 0%,transparent 65%);pointer-events:none;}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,150,42,.1);border:1px solid var(--goldd);padding:.35rem 1rem;border-radius:4px;margin-bottom:2rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+  .hero-desc{font-size:1rem;color:var(--muted);max-width:58ch;margin-top:1.5rem;line-height:1.8;font-weight:300;}
+  .hero-stats{display:flex;gap:0;margin-top:3rem;border:1px solid var(--border2);border-radius:6px;overflow:hidden;background:var(--bg2);}
+  .hs{flex:1;padding:1.1rem 1.25rem;border-right:1px solid var(--border2);}
+  .hs:last-child{border-right:none;}
+  .hs-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--goldd);margin-bottom:.3rem;}
+  .hs-val{font-family:'Cinzel',serif;font-weight:700;font-size:.88rem;color:var(--gold);}
+
+  /* ── QUIEN SOY ── */
+  #quien{background:var(--bg2);}
+  .qs-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:center;}
+  .qs-avatar{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+  .avatar-ring{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold),var(--goldd));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 40px rgba(201,150,42,.25);}
+  .avatar-ring::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--goldd);opacity:.5;}
+  .avatar-letter{font-family:'Cinzel',serif;font-weight:900;font-size:5rem;color:var(--bg);line-height:1;}
+  .qs-name{font-family:'Cinzel',serif;font-weight:900;font-size:2rem;color:var(--gold);text-align:center;letter-spacing:.05em;}
+  .qs-role{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:.25rem;}
+  .qs-content h2{margin-bottom:.5rem;}
+  .qs-bio{color:var(--muted);font-size:.93rem;line-height:1.8;max-width:none;margin-bottom:1.5rem;}
+  .qs-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}
+  .qs-tag{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.08em;padding:.3rem .8rem;border-radius:3px;background:rgba(201,150,42,.08);color:var(--gold);border:1px solid rgba(201,150,42,.2);}
+  .qs-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+  .qs-stat{text-align:center;padding:1rem;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;}
+  .qs-stat-icon{font-size:1.5rem;margin-bottom:.4rem;}
+  .qs-stat-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+  /* ── ÍNDICE ── */
+  #indice{background:var(--bg);}
+  .idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border2);border-radius:6px;overflow:hidden;}
+  .idx-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--border);transition:background .2s;cursor:pointer;}
+  .idx-item:hover{background:rgba(201,150,42,.05);}
+  .idx-item:nth-child(odd){border-right:1px solid var(--border);}
+  .idx-item:nth-last-child(-n+2){border-bottom:none;}
+  .idx-num{font-family:'Cinzel',serif;font-weight:900;font-size:1.4rem;color:var(--border2);min-width:2rem;text-align:right;flex-shrink:0;}
+  .idx-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;opacity:.6;}
+  .idx-line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--border) 0,var(--border) 4px,transparent 4px,transparent 8px);}
+  .idx-title{font-family:'Inter',sans-serif;font-size:.88rem;color:var(--text);font-weight:500;flex-shrink:0;}
+  .idx-pg{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);font-weight:500;flex-shrink:0;}
+  .idx-section{background:var(--sidebar);padding:.6rem 1.5rem;border-bottom:1px solid var(--border);grid-column:1/-1;}
+  .idx-section-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--goldd);}
+
+  /* ── FUNNEL ── */
+  .funnel{display:flex;flex-direction:column;gap:.4rem;margin:2rem 0;}
+  .f-row{display:grid;grid-template-columns:110px 1fr 65px;gap:1rem;align-items:center;}
+  .f-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;text-align:right;color:var(--muted);}
+  .f-label.crit{color:var(--red);font-weight:700;}
+  .f-track{height:44px;background:var(--bg3);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+  .f-fill{height:100%;display:flex;align-items:center;padding:0 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.9);white-space:nowrap;border-radius:3px;}
+  .fa{width:100%;background:linear-gradient(90deg,#1A5A9A,#2A7ACC);}
+  .fb{width:52%;background:linear-gradient(90deg,#1A7A7A,#2A9A9A);}
+  .fc{width:22%;background:linear-gradient(90deg,#8A1A1A,#C0392B);}
+  .fd{width:14%;background:linear-gradient(90deg,#6A1010,#9A2020);}
+  .fe{width:8%;background:linear-gradient(90deg,#4A0A0A,#7A1A1A);}
+  .f-pct{font-family:'Cinzel',serif;font-weight:900;font-size:1.05rem;}
+  .pn{color:var(--text);}.pr{color:var(--red);}
+  .alert-box{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 1.5rem;border-radius:6px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);margin-top:1.25rem;}
+  .alert-box p{color:rgba(220,140,130,.9);max-width:none;font-size:.88rem;}
+
+  /* METRICS */
+  .mc{text-align:center;padding:2rem 1.25rem;}
+  .mb{font-family:'Cinzel',serif;font-weight:900;font-size:2.6rem;line-height:1;margin-bottom:.4rem;}
+  .ml{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .ms{font-size:.78rem;color:var(--muted);margin-top:.5rem;max-width:none;}
+
+  /* PAIN */
+  .pain-card{display:grid;grid-template-columns:55px 1fr;gap:0 1.25rem;padding:1.5rem;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;position:relative;overflow:hidden;}
+  .pain-card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
+  .p1::after,.p2::after{background:var(--red);}
+  .p3::after{background:var(--gold);}
+  .pn-num{font-family:'Cinzel',serif;font-weight:900;font-size:3.2rem;line-height:1;color:var(--border2);align-self:start;}
+  .ptag{display:inline-flex;align-items:center;gap:.35rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px;margin-bottom:.5rem;}
+  .t-red{background:rgba(192,57,43,.15);color:#E05A4A;border:1px solid rgba(192,57,43,.3);}
+  .t-gold{background:rgba(201,150,42,.15);color:var(--gold2);border:1px solid rgba(201,150,42,.3);}
+
+  /* HYPO */
+  .hypo{background:var(--bg2);border:1px solid var(--border2);border-left:4px solid var(--gold);border-radius:6px;padding:2rem 2.25rem;font-size:1rem;line-height:1.9;color:var(--muted);font-style:italic;position:relative;}
+  .hypo::before{content:'"';font-family:'Cinzel',serif;font-size:6rem;color:var(--goldd);position:absolute;top:-1rem;left:1rem;line-height:1;opacity:.25;pointer-events:none;}
+  .hem{color:var(--gold2);font-style:normal;font-weight:600;}
+  .hchips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem;}
+  .hchip{font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:.28rem .75rem;border-radius:3px;letter-spacing:.06em;background:rgba(201,150,42,.1);color:var(--gold2);border:1px solid rgba(201,150,42,.2);}
+
+  /* FOI */
+  .foi-wrap{overflow:hidden;border:1px solid var(--border2);border-radius:6px;}
+  .foi-table{width:100%;border-collapse:collapse;}
+  .foi-table thead tr{background:var(--sidebar);}
+  .foi-table th{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.85rem 1rem;color:var(--gold);text-align:left;border-bottom:1px solid var(--border2);}
+  .foi-table th:not(:first-child){text-align:center;}
+  .foi-table td{padding:.9rem 1rem;border-bottom:1px solid var(--border);font-size:.87rem;vertical-align:middle;color:var(--muted);}
+  .foi-table tr:last-child td{border-bottom:none;}
+  .foi-table td strong{color:var(--text);}
+  .foi-table td small{display:block;font-size:.74rem;color:var(--muted);margin-top:.15rem;}
+  .foi-table tr.winner{background:rgba(26,138,74,.07);}
+  .sc{text-align:center;}
+  .score{font-family:'Cinzel',serif;font-weight:900;font-size:1.45rem;display:inline-block;width:34px;text-align:center;}
+  .sg{color:var(--green);}.so{color:var(--gold);}.sd{color:var(--border2);}
+  .wbadge{display:inline-flex;align-items:center;gap:.25rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:3px;background:rgba(26,138,74,.2);color:#4ACA8A;border:1px solid rgba(26,138,74,.3);margin-left:.4rem;vertical-align:middle;}
+
+  /* STORY */
+  .sg-grid{display:grid;grid-template-columns:auto 1fr;}
+  .sk{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;padding:.85rem 1.25rem .85rem 0;color:var(--gold);letter-spacing:.05em;border-bottom:1px solid var(--border);white-space:nowrap;align-self:center;}
+  .sv{padding:.85rem 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text);align-self:center;}
+
+  /* GHERKIN */
+  .gherkin{background:#080E1A;padding:1.4rem 1.6rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.85;border:1px solid var(--border);overflow-x:auto;}
+  .gf{color:#C792EA;}.gs{color:#C792EA;}.gg{color:#82AAFF;}.gw{color:#FFCB6B;}.gt{color:#C3E88D;}.ga{color:#89DDFF;}.gc{color:#3A4A5A;font-style:italic;}
+
+  /* AI */
+  .ai-card{background:linear-gradient(135deg,#0A1220 0%,#12082A 100%);border:1px solid #1A2A3A;border-radius:6px;padding:1.5rem;}
+  .ai-lbl{display:inline-flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .7rem;border-radius:3px;background:rgba(130,100,255,.1);color:#A07AFF;border:1px solid rgba(130,100,255,.2);margin-bottom:.75rem;}
+  .ai-card h3{color:#A07AFF;}
+  .ai-card p{color:#6A7A9A;}
+
+  /* EVENTS */
+  .ev-card{display:flex;gap:1rem;padding:1.25rem;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;}
+  .ev-n{font-family:'Cinzel',serif;font-weight:900;font-size:2.4rem;color:var(--border2);line-height:1;min-width:2rem;flex-shrink:0;}
+  .ev-code{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);margin-bottom:.2rem;}
+  .ev-card h3{font-size:.9rem;}
+  .ev-card p{font-size:.84rem;color:var(--muted);max-width:none;}
+
+  /* BA */
+  .ba-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:1rem;align-items:center;}
+  .ba-arr{display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);}
+  .ba-lbl{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem;}
+  .ba-lbl.b4{color:var(--red);}.ba-lbl.af{color:var(--green);}
+  .fs{display:flex;align-items:center;gap:.7rem;padding:.58rem .8rem;border-radius:4px;margin-bottom:.4rem;font-size:.83rem;}
+  .fs-b{background:rgba(192,57,43,.08);color:#E06050;border:1px solid rgba(192,57,43,.2);}
+  .fs-g{background:rgba(26,138,74,.08);color:#4ACA7A;border:1px solid rgba(26,138,74,.2);}
+  .fs-n{background:rgba(42,106,170,.08);color:#6AAAE0;border:1px solid rgba(42,106,170,.2);}
+  .fdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+  .dr{background:var(--red);}.dg{background:var(--green);}.db{background:var(--blue);}
+  .res-tag{margin-top:.8rem;padding:.58rem .8rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;}
+  .res-b{background:rgba(192,57,43,.1);color:#E06050;border:1px solid rgba(192,57,43,.25);}
+  .res-g{background:rgba(26,138,74,.1);color:#4ACA7A;border:1px solid rgba(26,138,74,.25);}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:2.25rem;}
+  .tl::before{content:'';position:absolute;left:.35rem;top:.5rem;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--blue),var(--green));}
+  .tl-item{position:relative;margin-bottom:2.25rem;}
+  .tl-dot{position:absolute;left:-2.5rem;top:.3rem;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg);}
+  .td-g{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+  .td-b{background:var(--blue);box-shadow:0 0 8px var(--blue);}
+  .td-gr{background:var(--green);box-shadow:0 0 8px var(--green);}
+  .tl-mo{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;}
+  .tl-ti{font-family:'Cinzel',serif;font-weight:700;font-size:1.02rem;margin-bottom:.42rem;color:var(--text);}
+  .tl-bo{font-size:.86rem;color:var(--muted);max-width:60ch;}
+  .tl-kpi{display:inline-block;margin-top:.5rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:.2rem .7rem;border-radius:3px;background:rgba(201,150,42,.1);color:var(--gold2);border:1px solid rgba(201,150,42,.2);}
+
+  /* MONO */
+  .mono-block{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;overflow:hidden;}
+  .mono-row{display:flex;justify-content:space-between;align-items:center;padding:.78rem 1.25rem;border-bottom:1px solid var(--border);}
+  .mono-row:last-child{border-bottom:none;}
+  .mk{font-size:.83rem;color:var(--muted);}
+  .mv{font-family:'Cinzel',serif;font-weight:700;font-size:.92rem;color:var(--text);}
+  .mv-g{color:var(--green);font-size:1.15rem;}.mv-r{color:var(--red);}.mv-o{color:var(--gold);}
+
+  /* CLOSE */
+  .close-q{font-size:1rem;color:var(--muted);font-style:italic;max-width:62ch;line-height:1.9;margin:1.75rem 0;padding-left:1.5rem;border-left:3px solid var(--goldd);}
+  .kpi-big{font-family:'Cinzel',serif;font-weight:900;font-size:2.6rem;line-height:1;}
+  .pill{display:inline-block;margin:.2rem;padding:.32rem .9rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(201,150,42,.07);color:var(--goldd);border:1px solid var(--border2);transition:all .2s;}
+  .pill:hover{background:rgba(201,150,42,.15);color:var(--gold);border-color:var(--goldd);}
+  .footer-bar{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;}
+  .fbrand{font-family:'Cinzel',serif;font-weight:900;font-size:1.4rem;color:var(--gold);}
+  .fmeta{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--border2);}
+
+  @media(max-width:768px){
+    section{padding:6rem 1.25rem 3rem;}
+    nav{padding:.75rem 1.25rem;}
+    .nav-links{display:none;}
+    .grid-2,.grid-3,.ba-grid,.qs-grid,.idx-grid{grid-template-columns:1fr;}
+    .ba-arr{display:none;}
+    .hero-stats{flex-direction:column;}
+    .hs{border-right:none;border-bottom:1px solid var(--border2);}
+    h1{font-size:3rem;}
+    .f-row{grid-template-columns:90px 1fr 50px;}
+    .idx-item:nth-child(odd){border-right:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-coin">A</div>
+    <div>
+      <div class="nav-title">AgoraTCG</div>
+      <div class="nav-sub">Proyecto Final · Madalina · Product Manager Flex</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#quien">¿Quién soy?</a>
+    <a href="#indice">Índice</a>
+    <a href="#diagnostico">Diagnóstico</a>
+    <a href="#solucion">Solución</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="bg-grid"></div>
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="container">
+    <div class="hero-badge">⚔ Product Manager Flex · Proyecto Final · 2025</div>
+    <h1>Agora<br><span class="gold">TCG</span></h1>
+    <p class="hero-desc">Cómo convertir la plataforma de Trading Card Games más especializada de LATAM en el compañero digital del hobby — resolviendo el cuello de botella de retención que le impide alcanzar el SOM de USD 1.8M.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-label">Alumna</div><div class="hs-val">Madalina</div></div>
+      <div class="hs"><div class="hs-label">Producto</div><div class="hs-val">AgoraTCG</div></div>
+      <div class="hs"><div class="hs-label">Mercado</div><div class="hs-val">LATAM · SAM USD 54M</div></div>
+      <div class="hs"><div class="hs-label">North Star Metric</div><div class="hs-val">Transacciones / MAU / mes</div></div>
+      <div class="hs"><div class="hs-label">Problema central</div><div class="hs-val">Retención 30d: solo 22%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUIÉN SOY ══ -->
+<section id="quien">
+  <div class="container">
+    <div class="qs-grid">
+      <div class="qs-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-letter">M</div>
+        </div>
+        <div>
+          <div class="qs-name">Madalina</div>
+          <div class="qs-role">Product Manager en formación</div>
+        </div>
+        <div class="qs-stats">
+          <div class="qs-stat">
+            <div class="qs-stat-icon">⚖️</div>
+            <div class="qs-stat-label">Derecho</div>
+          </div>
+          <div class="qs-stat">
+            <div class="qs-stat-icon">📱</div>
+            <div class="qs-stat-label">Marketing Digital</div>
+          </div>
+          <div class="qs-stat">
+            <div class="qs-stat-icon">📍</div>
+            <div class="qs-stat-label">Tandil, BA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qs-content">
+        <div class="eyebrow">00 — ¿Quién soy?</div>
+        <h2>Hola, soy Madalina 👋</h2>
+        <div class="gold-line"></div>
+        <p class="qs-bio">
+          Soy de Tandil, Buenos Aires, Argentina. Actualmente estudio <strong>Derecho y Marketing Digital</strong> — dos áreas que, aunque parezcan distintas, me permitieron desarrollar una mirada más analítica, estratégica y también creativa sobre cómo se comunican las ideas y cómo se generan experiencias para las personas.
+        </p>
+        <p class="qs-bio">
+          Me interesa el <strong>Product Management</strong> porque me gusta entender problemas reales, escuchar, conectar ideas y pensar soluciones que tengan impacto. Disfruto los proyectos donde hay que organizar, crear, investigar y trabajar en equipo para transformar una idea en algo concreto y útil. Me atrae la mezcla entre <strong>estrategia, creatividad y empatía</strong> que tiene el rol.
+        </p>
+        <p class="qs-bio" style="margin-bottom:1.5rem;">
+          En lo personal, soy muy creativa y curiosa. Me gusta el diseño, crear contenido, la fotografía y todo lo que implique expresar ideas desde lo visual. También disfruto leer, entrenar y aprender cosas nuevas constantemente. Soy bastante detallista y organizada, pero al mismo tiempo intensa y apasionada con todo lo que hago. Me interesan los <strong>proyectos con propósito</strong>.
+        </p>
+        <div class="qs-tags">
+          <span class="qs-tag">🎯 Analítica</span>
+          <span class="qs-tag">✨ Creativa</span>
+          <span class="qs-tag">🤝 Empática</span>
+          <span class="qs-tag">📐 Detallista</span>
+          <span class="qs-tag">🚀 Apasionada</span>
+          <span class="qs-tag">📸 Fotografía</span>
+          <span class="qs-tag">📚 Lectora</span>
+          <span class="qs-tag">🏋️ Deportista</span>
+          <span class="qs-tag">💡 Curiosa</span>
+          <span class="qs-tag">🎨 Diseño visual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ÍNDICE ══ -->
+<section id="indice" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">— Contenido</div>
+    <h2>Índice</h2>
+    <div class="gold-line"></div>
+    <p style="margin-bottom:2rem;">Recorrido completo del análisis estratégico de AgoraTCG desde el diagnóstico hasta la hoja de ruta y la viabilidad económica.</p>
+
+    <div class="idx-grid">
+      <!-- BLOQUE 0 -->
+      <div class="idx-section"><span class="idx-section-label">⚙ Introducción</span></div>
+
+      <a href="#quien" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">00</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">¿Quién soy?</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">01</div>
+        </div>
+      </a>
+      <a href="#hero" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">01</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Portada y contexto del producto</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">02</div>
+        </div>
+      </a>
+
+      <!-- BLOQUE 1 -->
+      <div class="idx-section"><span class="idx-section-label">🔍 Diagnóstico</span></div>
+
+      <a href="#diagnostico" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">02</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Análisis del Funnel AARRR</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">03</div>
+        </div>
+      </a>
+      <a href="#diagnostico" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">03</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">CAC, LTV y métricas de referencia</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">04</div>
+        </div>
+      </a>
+
+      <!-- BLOQUE 2 -->
+      <div class="idx-section"><span class="idx-section-label">🎯 Discovery de Mejora</span></div>
+
+      <a href="#oportunidad" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">04</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">3 Fricciones críticas (Pain Points)</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">05</div>
+        </div>
+      </a>
+      <a href="#hipotesis" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">05</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Hipótesis de optimización</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">06</div>
+        </div>
+      </a>
+
+      <!-- BLOQUE 3 -->
+      <div class="idx-section"><span class="idx-section-label">⚡ Estrategia de Solución</span></div>
+
+      <a href="#solucion" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">06</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Propuesta de valor y Matriz F-O-I</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">07</div>
+        </div>
+      </a>
+      <a href="#story" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">07</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Historia de usuario clave + Gherkin</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">08</div>
+        </div>
+      </a>
+
+      <!-- BLOQUE 4 -->
+      <div class="idx-section"><span class="idx-section-label">🤖 IA y Analytics</span></div>
+
+      <a href="#ia" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">08</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">IA aplicada al producto</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">09</div>
+        </div>
+      </a>
+      <a href="#ia" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">09</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Plan de tracking — 3 eventos clave</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">10</div>
+        </div>
+      </a>
+
+      <!-- BLOQUE 5 -->
+      <div class="idx-section"><span class="idx-section-label">📊 Roadmap y Monetización</span></div>
+
+      <a href="#antes-despues" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">10</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Visualización Antes / Después</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">11</div>
+        </div>
+      </a>
+      <a href="#roadmap" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">11</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Roadmap estratégico — 6 meses</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">12</div>
+        </div>
+      </a>
+      <a href="#monetizacion" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">12</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Modelo de monetización y viabilidad</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">13</div>
+        </div>
+      </a>
+      <a href="#cierre" style="text-decoration:none;">
+        <div class="idx-item">
+          <div class="idx-num">13</div>
+          <div class="idx-dot"></div>
+          <div class="idx-title">Conclusión estratégica</div>
+          <div class="idx-line"></div>
+          <div class="idx-pg">14</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIAGNÓSTICO ══ -->
+<section id="diagnostico">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="eyebrow">02 — Diagnóstico</div>
+    <h2>Análisis del Funnel AARRR</h2>
+    <div class="gold-line"></div>
+    <p>AgoraTCG tiene buena adquisición gracias a su especialización única en TCG en LATAM. El quiebre crítico está en <strong>Retención</strong>: solo el 22% de compradores regresa en 30 días.</p>
+    <div class="funnel">
+      <div class="f-row"><div class="f-label">Acquisition</div><div class="f-track"><div class="f-fill fa">5.000 visitas / mes — tráfico orgánico + boca a boca TCG</div></div><div class="f-pct pn">100%</div></div>
+      <div class="f-row"><div class="f-label">Activation</div><div class="f-track"><div class="f-fill fb">Registro + 1ª compra completada</div></div><div class="f-pct pn">52%</div></div>
+      <div class="f-row"><div class="f-label crit">⚠ Retention</div><div class="f-track"><div class="f-fill fc">2ª compra en los primeros 30 días</div></div><div class="f-pct pr">22%</div></div>
+      <div class="f-row"><div class="f-label">Revenue</div><div class="f-track"><div class="f-fill fd">Compradores con 3+ compras</div></div><div class="f-pct pn">14%</div></div>
+      <div class="f-row"><div class="f-label">Referral</div><div class="f-track"><div class="f-fill fe">Refieren a otro usuario</div></div><div class="f-pct pn">8%</div></div>
+    </div>
+    <div class="alert-box">
+      <div style="font-size:1.4rem;flex-shrink:0;">🔴</div>
+      <p><strong>Punto de fuga crítico:</strong> La caída de Activation (52%) a Retention (22%) representa perder al 58% de compradores. AgoraTCG es invisible en el día a día del hobby del usuario entre compras. No es un problema de adquisición — es un problema de reactivación.</p>
+    </div>
+    <div class="grid-3" style="margin-top:1.75rem;">
+      <div class="card card-red mc"><div class="mb" style="color:var(--red)">USD 8</div><div class="ml">CAC estimado</div><div class="ms">Costo de adquisición por usuario activo vía campaña digital</div></div>
+      <div class="card card-red mc"><div class="mb" style="color:var(--red)">USD 12</div><div class="ml">LTV actual · ratio 1.5x</div><div class="ms">6 compras × USD 25 × 8% × 22% retención. Insuficiente para escalar.</div></div>
+      <div class="card card-green mc"><div class="mb" style="color:var(--green)">USD 33</div><div class="ml">LTV potencial · ratio 4.1x</div><div class="ms">Con retención al 60%. Unit economics saludables para expandir a LATAM.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN POINTS ══ -->
+<section id="oportunidad" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">04 — Discovery de Mejora</div>
+    <h2>3 Fricciones Críticas Detectadas</h2>
+    <div class="gold-line"></div>
+    <p style="margin-bottom:2rem;">Identificadas con entrevistas de usuario, heatmaps (Hotjar) y clustering de 180 feedbacks con IA. Las 3 fricciones concentran el 77% del sentimiento negativo total.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="pain-card p1"><div class="pn-num">01</div><div><span class="ptag t-red">🔴 CRÍTICO — 80% sentimiento negativo</span><h3>Ausencia total de estímulos post-compra</h3><p>Una vez completada la primera compra, AgoraTCG desaparece del radar del usuario. Sin notificaciones, sin emails, sin alertas de precio. El 78% no regresa en 30 días. <strong>AARRR: Retention.</strong></p></div></div>
+      <div class="pain-card p2"><div class="pn-num">02</div><div><span class="ptag t-red">🔴 CRÍTICO — 88% sentimiento negativo</span><h3>Fricción excesiva en el proceso de pago</h3><p>El checkout tiene hasta 6 pasos. El 38% de usuarios que agregan una carta al carrito abandona antes de pagar. Sin autocompletado ni datos guardados entre sesiones. <strong>AARRR: Revenue.</strong></p></div></div>
+      <div class="pain-card p3"><div class="pn-num">03</div><div><span class="ptag t-gold">🟡 ALTO — 75% sentimiento negativo</span><h3>Falta de señales de confianza en vendedores particulares</h3><p>El 70% de usuarios entrevistados mencionó "no saber si podía confiar en el vendedor" como su principal duda. Sin historial visible ni badge de verificación. <strong>AARRR: Activation.</strong></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HIPÓTESIS ══ -->
+<section id="hipotesis">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="eyebrow">05 — Hipótesis Central</div>
+    <h2>La Hipótesis de Optimización</h2>
+    <div class="gold-line"></div>
+    <div class="hypo">Creemos que <span class="hem">implementar un sistema de alertas personalizadas post-compra</span> (notificación push + email a los 3 días) que avise al usuario cuando una carta de su interés baje de precio, para <span class="hem">compradores que completaron su primera transacción en los últimos 30 días sin haber realizado una segunda compra</span>, logrará resolver el problema de desconexión entre compras, y lo validaremos si la métrica <span class="hem">Retención a 30 días mejora en al menos 15 puntos porcentuales — del 22% al 37%</span> — en 60 días mediante un experimento A/B controlado.</div>
+    <div class="hchips">
+      <span class="hchip">¿Qué? Alertas personalizadas + email post-compra</span>
+      <span class="hchip">¿Para quién? Compradores con 1 compra, sin 2ª en 30d</span>
+      <span class="hchip">¿Cómo? Test A/B · 60 días · n=500/grupo</span>
+      <span class="hchip">Criterio: retención 22% → 37% · sig. 95%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOLUCIÓN + FOI ══ -->
+<section id="solucion" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">06 — Estrategia de Solución</div>
+    <h2>Propuesta de Valor y Matriz F-O-I</h2>
+    <div class="gold-line"></div>
+    <div class="card card-gold" style="margin-bottom:1.75rem;"><h3>Alineación con la Visión del Negocio</h3><p style="margin-top:.5rem;max-width:none;">La mejora está alineada con la <strong>NSM de AgoraTCG</strong> (transacciones completadas / MAU / mes) y con la misión de centralizar toda la experiencia TCG en LATAM. Un usuario que recibe alertas relevantes no solo vuelve a comprar — se convierte en embajador de la plataforma dentro de su comunidad.</p></div>
+    <h3 style="margin-bottom:1rem;font-size:.85rem;letter-spacing:.05em;">Comparación de 3 Soluciones — Matriz F-O-I</h3>
+    <div class="foi-wrap">
+      <table class="foi-table">
+        <thead><tr><th>Solución candidata</th><th>Foco (1-5)</th><th>Oportunidad (1-5)</th><th>Impacto (1-5)</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr class="winner"><td><strong>Sistema de alertas personalizadas + email post-compra</strong><span class="wbadge">⭐ Elegida</span><small>Ataca el cuello de botella de retención directo. NSM inmediata. A/B diseñado. Copy optimizado con IA.</small></td><td class="sc"><span class="score sg">5</span></td><td class="sc"><span class="score sg">5</span></td><td class="sc"><span class="score sg">5</span></td><td class="sc"><span class="score sg" style="font-size:1.7rem;">15</span></td></tr>
+          <tr><td><strong>Rediseño del flujo de checkout</strong><small>Reduce abandono de carrito del 38% al 20%. Alto impacto en Revenue AARRR.</small></td><td class="sc"><span class="score sg">5</span></td><td class="sc"><span class="score so">4</span></td><td class="sc"><span class="score so">4</span></td><td class="sc"><span class="score so">13</span></td></tr>
+          <tr><td><strong>Sistema de reputación de vendedores</strong><small>Genera confianza en Consideración. Impacto en Activation AARRR.</small></td><td class="sc"><span class="score so">4</span></td><td class="sc"><span class="score so">4</span></td><td class="sc"><span class="score sd">3</span></td><td class="sc"><span class="score sd">11</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ USER STORY ══ -->
+<section id="story">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="eyebrow">07 — Historia de Usuario</div>
+    <h2>La Historia de Usuario Clave</h2>
+    <div class="gold-line"></div>
+    <div class="grid-2" style="gap:2rem;align-items:start;">
+      <div>
+        <div class="card"><div class="sg-grid"><span class="sk">COMO...</span><span class="sv">usuario comprador de AgoraTCG que visita cartas pero no siempre las compra en el momento</span><span class="sk">QUIERO...</span><span class="sv">recibir una notificación (push y/o email) cuando el precio de una carta que visité baje un 10% o más, o cuando vuelva a estar disponible</span><span class="sk">PARA...</span><span class="sv">no perder oportunidades en un mercado donde los precios fluctúan rápido, sin tener que revisar la plataforma constantemente</span></div></div>
+        <div class="card card-green" style="margin-top:1rem;"><h3>Criterio de done</h3><p style="margin-top:.4rem;max-width:none;">El usuario puede activar alertas desde cualquier carta, recibe la notificación en ≤5 min del trigger, gestiona sus alertas desde un panel y el A/B muestra retención ≥37% con significancia del 95%.</p></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.75rem;font-size:.82rem;">Criterios de Aceptación (Gherkin)</h3>
+        <div class="gherkin">
+<span class="gf">Feature:</span> Alertas de precio en AgoraTCG<br><br>
+<span class="gs">Scenario:</span> Activar alerta desde página de carta<br>
+&nbsp;&nbsp;<span class="gg">Given</span> el usuario visita una carta sin comprarla<br>
+&nbsp;&nbsp;<span class="gw">When</span> hace clic en "Alertarme si baja el precio"<br>
+&nbsp;&nbsp;<span class="gt">Then</span> la carta se agrega a "Mis alertas"<br>
+&nbsp;&nbsp;<span class="ga">And</span> recibe confirmación visual inmediata<br><br>
+<span class="gs">Scenario:</span> Recibir notificación de bajada de precio<br>
+&nbsp;&nbsp;<span class="gg">Given</span> el usuario tiene alerta activa en una carta<br>
+&nbsp;&nbsp;<span class="gw">When</span> el precio baja ≥ 10% del precio al activar<br>
+&nbsp;&nbsp;<span class="gt">Then</span> recibe push + email "📉 [Carta] bajó de precio"<br>
+&nbsp;&nbsp;<span class="ga">And</span> el link lleva directo a la página de la carta<br><br>
+<span class="gs">Scenario:</span> Sin notificaciones duplicadas<br>
+&nbsp;&nbsp;<span class="gg">Given</span> ya se envió una notificación de bajada<br>
+&nbsp;&nbsp;<span class="gw">When</span> el precio baja nuevamente en 24hs<br>
+&nbsp;&nbsp;<span class="gt">Then</span> el sistema NO envía otra notificación<br>
+&nbsp;&nbsp;<span class="gc">  # Cooldown de 24hs por carta por usuario</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IA + TRACKING ══ -->
+<section id="ia" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">08/09 — IA y Analytics</div>
+    <h2>IA Aplicada + Plan de Tracking</h2>
+    <div class="gold-line"></div>
+    <div class="grid-2" style="margin-bottom:1.75rem;">
+      <div class="ai-card"><div class="ai-lbl">🤖 Modelo Predictivo</div><h3>Predicción de Churn con ML</h3><p>Entrenar un modelo de clasificación (Random Forest) sobre: días desde última visita, cartas visitadas sin comprar e historial de compras. El modelo predice usuarios con &gt;70% de probabilidad de no comprar en 7 días y activa el email de reactivación automáticamente.</p></div>
+      <div class="ai-card"><div class="ai-lbl">✨ Recomendación</div><h3>Motor Colaborativo de Cartas</h3><p>Sistema de recomendación basado en filtrado colaborativo: "usuarios que compraron Ragavan también compraron X". Las cartas en el email post-compra son generadas por IA a partir del historial de la comunidad. Comenzar con similitud de coseno y escalar a deep learning.</p></div>
+    </div>
+    <h3 style="margin-bottom:.75rem;font-size:.82rem;">3 Eventos Clave del Plan de Tracking</h3>
+    <div style="display:flex;flex-direction:column;gap:.75rem;">
+      <div class="ev-card"><div class="ev-n">01</div><div><div class="ev-code">alert_price_triggered → purchase_completed (48h window)</div><h3>Conversión post-alerta</h3><p>Mide cuántos usuarios compran dentro de 48hs de recibir la alerta. <strong>Criterio: &gt;20%.</strong> Herramienta: Mixpanel funnel con ventana temporal.</p></div></div>
+      <div class="ev-card"><div class="ev-n">02</div><div><div class="ev-code">email_reactivation_opened → session_started (GA4 + UTM)</div><h3>Reactivación por email</h3><p>Mide open rate y CTR del email de recomendación post-compra. <strong>Criterio: open rate &gt;25% · CTR &gt;8%.</strong></p></div></div>
+      <div class="ev-card"><div class="ev-n">03</div><div><div class="ev-code">purchase[n=1] → purchase[n=2] &lt;30d (Mixpanel Cohort)</div><h3>Retención a 30 días — Métrica primaria del A/B</h3><p>Mide el % de usuarios con 1ª compra que hace una 2ª en 30 días. <strong>Baseline: 22% · Objetivo: 37%.</strong></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ANTES / DESPUÉS ══ -->
+<section id="antes-despues">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="eyebrow">10 — Visualización</div>
+    <h2>Antes y Después: Flujo de Retención</h2>
+    <div class="gold-line"></div>
+    <p style="margin-bottom:2rem;">El cambio transforma el modelo de relación: de reactivo (el usuario debe recordar volver) a proactivo (AgoraTCG trae al usuario de vuelta en el momento exacto).</p>
+    <div class="ba-grid">
+      <div class="card"><div class="ba-lbl b4">⚠ ANTES — Modelo Reactivo</div><div class="fs fs-b"><span class="fdot dr"></span>Usuario completa 1ª compra</div><div class="fs fs-b"><span class="fdot dr"></span>AgoraTCG no envía ningún mensaje</div><div class="fs fs-b"><span class="fdot dr"></span>Usuario olvida que la plataforma existe</div><div class="fs fs-b"><span class="fdot dr"></span>No hay ningún motivo de retorno</div><div class="fs fs-b"><span class="fdot dr"></span>78% no vuelve en 30 días</div><div class="res-tag res-b">RETENCIÓN: 22% · LTV: USD 12 · LTV/CAC: 1.5x ⚠</div></div>
+      <div class="ba-arr">⚔</div>
+      <div class="card"><div class="ba-lbl af">✅ DESPUÉS — Modelo Proactivo</div><div class="fs fs-g"><span class="fdot dg"></span>Usuario completa 1ª compra</div><div class="fs fs-g"><span class="fdot dg"></span>Email personalizado día +3 con cartas recomendadas por IA</div><div class="fs fs-n"><span class="fdot db"></span>Push notification cuando baja precio de carta visitada</div><div class="fs fs-g"><span class="fdot dg"></span>Usuario regresa motivado por una oportunidad real</div><div class="fs fs-g"><span class="fdot dg"></span>Completa 2ª compra · AgoraTCG = compañero del hobby</div><div class="res-tag res-g">RETENCIÓN OBJ: 37% · LTV: USD 33 · LTV/CAC: 4.1x ✅</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ══ -->
+<section id="roadmap" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">11 — Hoja de Ruta</div>
+    <h2>Roadmap Estratégico — 6 Meses</h2>
+    <div class="gold-line"></div>
+    <p style="margin-bottom:2.5rem;">Milestones basados en outcomes de negocio. Cada hito tiene un criterio medible que determina si se avanza, itera o redirige.</p>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-dot td-g"></div><div class="tl-mo">Mes 1 — Testeo A/B</div><div class="tl-ti">Lanzamiento del experimento de retención</div><div class="tl-bo">MVP de alertas de precio y email post-compra al 50% de usuarios (n=250 por grupo). Validar funcionamiento técnico y medir primeros indicadores de engagement.</div><div class="tl-kpi">Open rate &gt;20% · CTR push &gt;8% · 0 bugs críticos</div></div>
+      <div class="tl-item"><div class="tl-dot td-g"></div><div class="tl-mo">Mes 2 — Validación + Checkout</div><div class="tl-ti">Escalado de alertas + rediseño del checkout</div><div class="tl-bo">Si retención Grupo B ≥37%, escalar alertas al 100% de usuarios. Lanzar rediseño del checkout (3 pasos, autocompletado) para reducir el abandono del 38% al 20%.</div><div class="tl-kpi">Retención 30d ≥30% · Abandono carrito &lt;25%</div></div>
+      <div class="tl-item"><div class="tl-dot td-b"></div><div class="tl-mo">Mes 3 — Lanzamiento Oficial</div><div class="tl-ti">Feature permanente + feed de novedades TCG</div><div class="tl-bo">El sistema de alertas se convierte en feature permanente. Lanzamiento del feed de novedades por TCG favorito y sistema de reputación de vendedores.</div><div class="tl-kpi">40% MAU con alerta activa · NPS vendedores +10pts</div></div>
+      <div class="tl-item"><div class="tl-dot td-b"></div><div class="tl-mo">Mes 4 — Motor IA</div><div class="tl-ti">Recomendación colaborativa + predicción de churn</div><div class="tl-bo">Implementar el motor de recomendación con IA para personalizar emails. Entrenar el modelo predictivo de churn. Primeros resultados de revenue incremental.</div><div class="tl-kpi">Retención sostenida ≥37% por 2 meses · LTV &gt;USD 25</div></div>
+      <div class="tl-item"><div class="tl-dot td-gr"></div><div class="tl-mo">Mes 5 — Expansión LATAM</div><div class="tl-ti">Soft launch Chile y México + plan Premium</div><div class="tl-bo">Expandir a Chile y México con medios de pago locales. Primer plan Premium para vendedores frecuentes (USD 9.99/mes, comisión reducida al 5%).</div><div class="tl-kpi">500 vendedores LATAM · 5.000 compradores Chile/MX</div></div>
+      <div class="tl-item"><div class="tl-dot td-gr"></div><div class="tl-mo">Mes 6 — Análisis de Revenue</div><div class="tl-ti">Impacto en revenue y objetivo SOM</div><div class="tl-bo">Con 150K MAU y retención del 37%, el modelo de comisión del 8% proyecta USD 150K/mes — en línea con el SOM de USD 1.8M anual.</div><div class="tl-kpi">150K MAU · USD 150K/mes revenue · NPS ≥ 40</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MONETIZACIÓN ══ -->
+<section id="monetizacion">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="eyebrow">12 — Viabilidad Económica</div>
+    <h2>Modelo de Monetización</h2>
+    <div class="gold-line"></div>
+    <div class="grid-2" style="gap:1.75rem;align-items:start;">
+      <div>
+        <h3 style="margin-bottom:.75rem;font-size:.82rem;">Estructura del Modelo</h3>
+        <div class="mono-block">
+          <div class="mono-row"><span class="mk">Modelo principal</span><span class="mv">Comisión por transacción (8%)</span></div>
+          <div class="mono-row"><span class="mk">Ticket promedio LATAM</span><span class="mv">USD 25 por transacción</span></div>
+          <div class="mono-row"><span class="mk">Comisión neta por tx</span><span class="mv mv-o">USD 2.00</span></div>
+          <div class="mono-row"><span class="mk">Plan Premium vendedor</span><span class="mv">USD 9.99/mes · Comisión 5%</span></div>
+          <div class="mono-row"><span class="mk">Revenue objetivo Mes 6</span><span class="mv mv-g">USD 150.000/mes</span></div>
+        </div>
+        <div class="card card-gold" style="margin-top:1rem;"><h3>¿Ajustar el modelo de precios?</h3><p style="margin-top:.4rem;max-width:none;">No. El impacto en revenue viene del aumento en frecuencia de transacción, no de cambiar la tarifa del 8%. El Plan Premium (Mes 5) agrega un stream complementario sin afectar el modelo base.</p></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.75rem;font-size:.82rem;">Proyección de Revenue — Camino al SOM</h3>
+        <div class="mono-block">
+          <div class="mono-row"><span class="mk">Mes 2 · 30K MAU</span><span class="mv" style="color:var(--muted)">USD 30.000/mes</span></div>
+          <div class="mono-row"><span class="mk">Mes 4 · 75K MAU</span><span class="mv mv-o">USD 75.000/mes</span></div>
+          <div class="mono-row"><span class="mk">Mes 6 · 150K MAU</span><span class="mv mv-g">USD 150.000/mes</span></div>
+          <div class="mono-row"><span class="mk">Acumulado Año 1</span><span class="mv mv-g">~USD 780.000</span></div>
+        </div>
+        <div class="mono-block" style="margin-top:1rem;">
+          <div class="mono-row"><span class="mk">LTV actual</span><span class="mv mv-r">USD 12 · ratio 1.5x ⚠</span></div>
+          <div class="mono-row"><span class="mk">LTV objetivo</span><span class="mv mv-g">USD 33 · ratio 4.1x ✅</span></div>
+          <div class="mono-row"><span class="mk">CAC máximo permitido</span><span class="mv">USD 8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CIERRE ══ -->
+<section id="cierre" style="background:var(--bg2);">
+  <div class="container">
+    <div class="eyebrow">13 — Conclusión Estratégica</div>
+    <h2>El Camino al Océano Azul</h2>
+    <div class="gold-line"></div>
+    <p class="close-q">"AgoraTCG no tiene un problema de producto — tiene un problema de relación. La plataforma construyó la mejor experiencia de compra de TCG en LATAM, pero no construyó la relación que mantiene a los usuarios volviendo. La solución es transformar la comunicación post-compra de silencio total a presencia inteligente y relevante. Eso convierte a un marketplace en una comunidad."</p>
+    <div class="grid-3" style="margin:2rem 0;">
+      <div class="card card-gold" style="text-align:center;padding:2rem 1.25rem;"><div class="kpi-big" style="color:var(--gold)">+15pp</div><div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.5rem 0;">Retención objetivo</div><div style="font-size:.8rem;color:var(--muted);">Del 22% al 37% en 60 días vía A/B</div></div>
+      <div class="card card-green" style="text-align:center;padding:2rem 1.25rem;"><div class="kpi-big" style="color:var(--green)">USD 1.8M</div><div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.5rem 0;">SOM Año 1</div><div style="font-size:.8rem;color:var(--muted);">3.3% del SAM de USD 54M en LATAM</div></div>
+      <div class="card card-blue" style="text-align:center;padding:2rem 1.25rem;"><div class="kpi-big" style="color:var(--blue)">4.1x</div><div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.5rem 0;">LTV / CAC objetivo</div><div style="font-size:.8rem;color:var(--muted);">Desde el 1.5x actual</div></div>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;">Artefactos construidos a lo largo del curso</div>
+      <div><span class="pill">NSM + AARRR</span><span class="pill">Design Thinking · 5 fases</span><span class="pill">Customer Journey Map</span><span class="pill">Experimento A/B</span><span class="pill">Análisis IA · 180 feedbacks</span><span class="pill">TAM · SAM · SOM</span><span class="pill">Feature Matrix</span><span class="pill">Épica + 3 HU + Gherkin</span><span class="pill">Roadmap 3.0 F-O-I</span><span class="pill">Monetización</span></div>
+    </div>
+    <div class="footer-bar">
+      <div class="fbrand">AgoraTCG ⚔</div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1rem;color:var(--gold);">Madalina</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;">Product Manager Flex · 2025</div>
+      </div>
+      <div class="fmeta">Tandil, Buenos Aires · Argentina</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
